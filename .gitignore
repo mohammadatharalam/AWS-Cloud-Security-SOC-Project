@@ -1,0 +1,111 @@
+# AWS Credentials
+.aws/
+credentials
+credentials.csv
+*accessKeys*.csv
+*AccessKeys*.csv
+*credentials*.csv
+*secret_key*
+*secret key*
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Private Keys and Certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+
+# Raw Security Logs
+*.log
+*.json.gz
+*.gz
+*.evtx
+
+# Sensitive Data
+secrets/
+private/
+raw-logs/
+raw-evidence/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Windows System Files
+desktop.ini
+Desktop.ini
+Thumbs.db
+$RECYCLE.BIN/
+
+# macOS System Files
+.DS_Store
+
+# VS Code Settings
+.vscode/
+
+# Temporary Files
+*.tmp
+*.bak
+*.swp# AWS Credentials
+.aws/
+credentials
+credentials.csv
+*accessKeys*.csv
+*AccessKeys*.csv
+*credentials*.csv
+*secret_key*
+*secret key*
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Private Keys and Certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+
+# Raw Security Logs
+*.log
+*.json.gz
+*.gz
+*.evtx
+
+# Sensitive Data
+secrets/
+private/
+raw-logs/
+raw-evidence/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Windows System Files
+desktop.ini
+Desktop.ini
+Thumbs.db
+$RECYCLE.BIN/
+
+# macOS System Files
+.DS_Store
+
+# VS Code Settings
+.vscode/
+
+# Temporary Files
+*.tmp
+*.bak
+*.swp

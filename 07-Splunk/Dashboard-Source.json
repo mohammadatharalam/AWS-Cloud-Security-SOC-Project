@@ -1,0 +1,632 @@
+{
+    "title": "AWS Cloud Security Monitoring Dashboard",
+    "description": "Centralized SOC monitoring dashboard for AWS CloudTrail and VPC Flow Logs to detect, visualize and investigate unauthorized API activity, brute force attempts, IAM privilege escalation, suspicious RDP traffic and public SSH exposure.",
+    "inputs": {
+        "input_global_trp": {
+            "options": {
+                "defaultValue": "-24h@h,now",
+                "token": "global_time"
+            },
+            "title": "Global Time Range",
+            "type": "input.timerange"
+        }
+    },
+    "defaults": {
+        "dataSources": {
+            "ds.search": {
+                "options": {
+                    "queryParameters": {
+                        "earliest": "$global_time.earliest$",
+                        "latest": "$global_time.latest$"
+                    }
+                }
+            },
+            "ds.spl2": {
+                "options": {
+                    "queryParameters": {
+                        "earliest": "$global_time.earliest$",
+                        "latest": "$global_time.latest$"
+                    }
+                }
+            }
+        },
+        "visualizations": {
+            "global": {
+                "showProgressBar": true
+            }
+        }
+    },
+    "visualizations": {
+        "viz_1yLX3eMI": {
+            "containerOptions": {
+                "title": {
+                    "color": "#38BDF8"
+                }
+            },
+            "cornerRadius": [
+                8,
+                8,
+                8,
+                8
+            ],
+            "dataSources": {
+                "primary": "ds_15oUcDAs"
+            },
+            "description": "Total unique AWS CloudTrail events collected by Splunk within the selected time range.",
+            "options": {
+                "backgroundColor": "#171D21",
+                "majorColor": "#38BDF8",
+                "majorFontSize": 64,
+                "sparklineDisplay": "off",
+                "trendDisplay": "off"
+            },
+            "title": "Total AWS CloudTrail Events",
+            "type": "splunk.singlevalue"
+        },
+        "viz_7fRZAIE5": {
+            "containerOptions": {
+                "title": {
+                    "color": "#FACC15"
+                }
+            },
+            "cornerRadius": [
+                8,
+                8,
+                8,
+                8
+            ],
+            "dataSources": {
+                "primary": "ds_lKlBHAvK"
+            },
+            "description": "Successful security group changes allowing public IPv4 access to port 22.",
+            "options": {
+                "backgroundColor": "#171D21",
+                "majorColor": "#FACC15",
+                "majorFontSize": 64,
+                "sparklineDisplay": "off",
+                "trendDisplay": "off"
+            },
+            "title": "Public SSH Exposure",
+            "type": "splunk.singlevalue"
+        },
+        "viz_87ZY07DD": {
+            "containerOptions": {
+                "title": {
+                    "color": "#F87171"
+                }
+            },
+            "cornerRadius": [
+                8,
+                8,
+                8,
+                8
+            ],
+            "dataSources": {
+                "primary": "ds_HJ90Tiye"
+            },
+            "description": "Total unauthorized AWS API attempts detected within the selected time range.",
+            "options": {
+                "backgroundColor": "#171D21",
+                "majorColor": "#F87171",
+                "majorFontSize": 64,
+                "sparklineDisplay": "off",
+                "trendDisplay": "off"
+            },
+            "showLastUpdated": false,
+            "showProgressBar": true,
+            "title": "Unauthorized API Activity",
+            "type": "splunk.singlevalue"
+        },
+        "viz_A7ZCE3Ce": {
+            "containerOptions": {
+                "title": {
+                    "color": "#F472B6"
+                }
+            },
+            "cornerRadius": [
+                8,
+                8,
+                8,
+                8
+            ],
+            "dataSources": {
+                "primary": "ds_DMgwKPQB"
+            },
+            "description": "Hourly trend of rejected TCP port 3389 traffic to identify potential RDP reconnaissance and unauthorized connection attempts.",
+            "options": {
+                "backgroundColor": "#171D21",
+                "lineWidth": 3,
+                "markerDisplay": "filled",
+                "seriesColorsByField": {
+                    "Rejected RDP Traffic": "#f472b6"
+                }
+            },
+            "title": "Suspicious RDP Traffic Over Time",
+            "type": "splunk.line"
+        },
+        "viz_CS6qXUC2": {
+            "containerOptions": {
+                "title": {
+                    "color": "#A78BFA"
+                }
+            },
+            "cornerRadius": [
+                8,
+                8,
+                8,
+                8
+            ],
+            "dataSources": {
+                "primary": "ds_bs179PGk"
+            },
+            "description": "Successful IAM policy changes associated with potential privilege escalation.",
+            "options": {
+                "backgroundColor": "#171D21",
+                "majorColor": "#A78BFA",
+                "majorFontSize": 64,
+                "sparklineDisplay": "off",
+                "trendDisplay": "off"
+            },
+            "title": "IAM Privilege Escalation Activity",
+            "type": "splunk.singlevalue"
+        },
+        "viz_FrzZO1Vs": {
+            "containerOptions": {
+                "title": {
+                    "color": "#F59E0B"
+                }
+            },
+            "cornerRadius": [
+                8,
+                8,
+                8,
+                8
+            ],
+            "dataSources": {
+                "primary": "ds_NFrG0WyN"
+            },
+            "description": "Hourly trend of failed AWS Console login attempts to identify potential brute-force activity.",
+            "options": {
+                "backgroundColor": "#171D21",
+                "lineWidth": 3,
+                "markerDisplay": "filled",
+                "seriesColorsByField": {
+                    "Failed Login Attempts": "#f59e0b"
+                }
+            },
+            "title": "Failed Login Attempts Over Time",
+            "type": "splunk.line"
+        },
+        "viz_GDYfyfct": {
+            "containerOptions": {
+                "title": {
+                    "color": "#F87171"
+                }
+            },
+            "cornerRadius": [
+                8,
+                8,
+                8,
+                8
+            ],
+            "dataSources": {
+                "primary": "ds_JeEiDYr2"
+            },
+            "description": "Top 10 AWS API operations associated with unauthorized access attempts.",
+            "options": {
+                "backgroundColor": "#171D21",
+                "seriesColorsByField": {
+                    "Attempts": "#f87171"
+                }
+            },
+            "title": "Top Unauthorized API Operations",
+            "type": "splunk.bar"
+        },
+        "viz_P45gPxfH": {
+            "containerOptions": {
+                "title": {
+                    "color": "#FB923C"
+                }
+            },
+            "cornerRadius": [
+                8,
+                8,
+                8,
+                8
+            ],
+            "dataSources": {
+                "primary": "ds_sGfuYhB6"
+            },
+            "description": "Top 10 source IP addresses associated with unauthorized AWS API attempts.",
+            "options": {
+                "backgroundColor": "#171D21",
+                "seriesColorsByField": {
+                    "Attempts": "#fb923c"
+                }
+            },
+            "title": "Top Source IPs of Unauthorized API Activity",
+            "type": "splunk.bar"
+        },
+        "viz_SLd8QK2x": {
+            "containerOptions": {
+                "title": {
+                    "color": "#F59E0B"
+                }
+            },
+            "cornerRadius": [
+                8,
+                8,
+                8,
+                8
+            ],
+            "dataSources": {
+                "primary": "ds_gtIAn3KG"
+            },
+            "description": "Total unique failed AWS Console login attempts detected within the selected time range.",
+            "options": {
+                "backgroundColor": "#171D21",
+                "majorColor": "#F59E0B",
+                "majorFontSize": 64,
+                "sparklineDisplay": "off",
+                "trendDisplay": "off"
+            },
+            "title": "Failed Login Attempts",
+            "type": "splunk.singlevalue"
+        },
+        "viz_ZzYsL17E": {
+            "containerOptions": {
+                "title": {
+                    "color": "#F87171"
+                }
+            },
+            "cornerRadius": [
+                8,
+                8,
+                8,
+                8
+            ],
+            "dataSources": {
+                "primary": "ds_PYeBSnvO"
+            },
+            "description": "Hourly trend of unauthorized AWS API attempts to identify suspicious activity spikes.",
+            "options": {
+                "backgroundColor": "#171D21",
+                "lineWidth": 3,
+                "markerDisplay": "filled",
+                "seriesColorsByField": {
+                    "Unauthorized API Attempts": "#f87171"
+                }
+            },
+            "title": "Unauthorized API Activity Over Time",
+            "type": "splunk.line"
+        },
+        "viz_f5SXG6XL": {
+            "containerOptions": {
+                "title": {
+                    "color": "#F472B6"
+                }
+            },
+            "cornerRadius": [
+                8,
+                8,
+                8,
+                8
+            ],
+            "dataSources": {
+                "primary": "ds_dgIdgmOs"
+            },
+            "description": "Total rejected RDP traffic records detected on TCP port 3389 within the selected time range.",
+            "options": {
+                "backgroundColor": "#171D21",
+                "majorColor": "#F472B6",
+                "majorFontSize": 64,
+                "sparklineDisplay": "off",
+                "trendDisplay": "off"
+            },
+            "title": "Suspicious RDP Traffic",
+            "type": "splunk.singlevalue"
+        },
+        "viz_fy9tjr7h": {
+            "containerOptions": {
+                "title": {
+                    "color": "#FACC15"
+                }
+            },
+            "cornerRadius": [
+                8,
+                8,
+                8,
+                8
+            ],
+            "dataSources": {
+                "primary": "ds_US42BYOR"
+            },
+            "description": "Hourly trend of successful AWS security group changes allowing public IPv4 access to TCP port 22.",
+            "options": {
+                "backgroundColor": "#171D21",
+                "lineWidth": 3,
+                "markerDisplay": "filled",
+                "seriesColorsByField": {
+                    "Public SSH Exposure": "#facc15"
+                }
+            },
+            "title": "Public SSH Exposure Activity Over Time",
+            "type": "splunk.line"
+        },
+        "viz_zD6ONpQK": {
+            "containerOptions": {
+                "title": {
+                    "color": "#A78BFA"
+                }
+            },
+            "cornerRadius": [
+                8,
+                8,
+                8,
+                8
+            ],
+            "dataSources": {
+                "primary": "ds_nLNR0AHR"
+            },
+            "description": "Hourly trend of successful IAM policy changes associated with potential privilege escalation.",
+            "options": {
+                "backgroundColor": "#171D21",
+                "lineWidth": 3,
+                "markerDisplay": "filled",
+                "seriesColorsByField": {
+                    "IAM Policy Changes": "#a78bfa"
+                }
+            },
+            "title": "IAM Privilege Escalation Activity Over Time",
+            "type": "splunk.line"
+        }
+    },
+    "dataSources": {
+        "ds_15oUcDAs": {
+            "name": "Total AWS CloudTrail Events",
+            "options": {
+                "query": "index=main sourcetype=\"aws:cloudwatchlogs\"\nsource=\"*/aws/cloudtrail/soc-security-logs:*\"\n| spath\n| eval eventID=mvindex(eventID,0)\n| dedup eventID\n| stats count AS total_events"
+            },
+            "type": "ds.search"
+        },
+        "ds_DMgwKPQB": {
+            "name": "Suspicious_RDP_Traffic_Trend",
+            "options": {
+                "query": "index=main sourcetype=\"aws:cloudwatchlogs\" source=\"*/aws/vpc/soc-flow-logs:*\"\n| rex \"(?<srcaddr>\\S+)\\s+(?<dstaddr>\\S+)\\s+(?<srcport>\\d+)\\s+(?<dstport>\\d+)\\s+(?<protocol>\\d+)\\s+(?<packets>\\d+)\\s+(?<bytes>\\d+)\\s+(?<start>\\d+)\\s+(?<end>\\d+)\\s+(?<action>ACCEPT|REJECT)\\s+(?<logstatus>\\S+)\"\n| search dstport=3389 protocol=6 action=REJECT logstatus=OK\n| timechart span=1h count AS \"Rejected RDP Traffic\""
+            },
+            "type": "ds.search"
+        },
+        "ds_HJ90Tiye": {
+            "name": "Unauthorized API Activity",
+            "options": {
+                "query": "index=main sourcetype=\"aws:cloudwatchlogs\"\nsource=\"*/aws/cloudtrail/soc-security-logs:*\"\n| spath\n| eval eventID=mvindex(eventID,0)\n| eval errorCode=mvindex(errorCode,0)\n| search errorCode IN (\"AccessDenied*\", \"*UnauthorizedOperation\")\n| dedup eventID\n| stats count AS unauthorized_events"
+            },
+            "type": "ds.search"
+        },
+        "ds_JeEiDYr2": {
+            "name": "Top_Unauthorized_API_Operations",
+            "options": {
+                "query": "index=main sourcetype=\"aws:cloudwatchlogs\" source=\"*/aws/cloudtrail/soc-security-logs:*\"\n| spath\n| eval eventID=mvindex(eventID,0)\n| eval errorCode=mvindex(errorCode,0)\n| eval eventName=mvindex(eventName,0)\n| search errorCode IN (\"AccessDenied*\", \"*UnauthorizedOperation*\")\n| dedup eventID\n| stats count AS Attempts by eventName\n| sort - Attempts\n| head 10"
+            },
+            "type": "ds.search"
+        },
+        "ds_NFrG0WyN": {
+            "name": "Failed_Login_Trend",
+            "options": {
+                "query": "index=main sourcetype=\"aws:cloudwatchlogs\"\nsource=\"*/aws/cloudtrail/soc-security-logs:*\"\n| spath\n| eval eventName=mvindex(eventName,0)\n| eval loginStatus=mvindex('responseElements.ConsoleLogin',0)\n| search eventName=\"ConsoleLogin\" loginStatus=\"Failure\"\n| eval eventID=mvindex(eventID,0)\n| dedup eventID\n| timechart span=1h count AS \"Failed Login Attempts\""
+            },
+            "type": "ds.search"
+        },
+        "ds_PYeBSnvO": {
+            "name": "Unauthorized API Activity Over Time",
+            "options": {
+                "query": "index=main sourcetype=\"aws:cloudwatchlogs\" source=\"*/aws/cloudtrail/soc-security-logs:*\"\n| spath\n| eval eventID=mvindex(eventID,0)\n| eval errorCode=mvindex(errorCode,0)\n| search errorCode IN (\"AccessDenied*\", \"*UnauthorizedOperation*\")\n| dedup eventID\n| timechart span=1h count AS \"Unauthorized API Attempts\""
+            },
+            "type": "ds.search"
+        },
+        "ds_US42BYOR": {
+            "name": "Public_SSH_Exposure_Trend",
+            "options": {
+                "query": "index=main sourcetype=\"aws:cloudwatchlogs\"\nsource=\"*/aws/cloudtrail/soc-security-logs:*\"\n| spath\n| eval eventID=mvindex(eventID,0)\n| dedup eventID\n| search eventName=\"AuthorizeSecurityGroupIngress\"\n| where isnull(errorCode)\n| spath path=requestParameters.ipPermissions.items{} output=permission\n| mvexpand permission\n| spath input=permission path=fromPort output=fromPort\n| spath input=permission path=toPort output=toPort\n| spath input=permission path=ipProtocol output=ipProtocol\n| spath input=permission path=ipRanges.items{}.cidrIp output=cidr\n| search ipProtocol=tcp cidr=\"0.0.0.0/0\"\n| where fromPort<=22 AND toPort>=22\n| timechart span=1h dc(eventID) AS \"Public SSH Exposure\""
+            },
+            "type": "ds.search"
+        },
+        "ds_bs179PGk": {
+            "name": "IAM Privilege Escalation Activity",
+            "options": {
+                "query": "index=main sourcetype=\"aws:cloudwatchlogs\"\nsource=\"*/aws/cloudtrail/soc-security-logs:*\"\n| spath\n| eval eventID=mvindex(eventID,0)\n| dedup eventID\n| search eventName IN (\"AttachUserPolicy\",\"AttachRolePolicy\",\"AttachGroupPolicy\",\"PutUserPolicy\",\"PutRolePolicy\",\"PutGroupPolicy\",\"CreatePolicyVersion\",\"SetDefaultPolicyVersion\")\n| where isnull(errorCode)\n| stats count AS privilege_escalation_events"
+            },
+            "type": "ds.search"
+        },
+        "ds_dgIdgmOs": {
+            "name": "Suspicious RDP Traffic",
+            "options": {
+                "query": "index=main sourcetype=\"aws:cloudwatchlogs\"\nsource=\"*/aws/vpc/soc-flow-logs:*\"\n| rex \"(?<srcaddr>\\S+)\\s+(?<dstaddr>\\S+)\\s+(?<srcport>\\d+)\\s+(?<dstport>\\d+)\\s+(?<protocol>\\d+)\\s+(?<packets>\\d+)\\s+(?<bytes>\\d+)\\s+(?<start>\\d+)\\s+(?<end>\\d+)\\s+(?<action>ACCEPT|REJECT)\\s+(?<logstatus>\\S+)\"\n| search dstport=3389 protocol=6 action=REJECT logstatus=OK\n| stats count AS suspicious_rdp_events"
+            },
+            "type": "ds.search"
+        },
+        "ds_gtIAn3KG": {
+            "name": "Brute Force Attempts",
+            "options": {
+                "query": "index=main sourcetype=\"aws:cloudwatchlogs\"\nsource=\"*/aws/cloudtrail/soc-security-logs:*\"\n| spath\n| eval eventName=mvindex(eventName,0)\n| eval loginStatus=mvindex('responseElements.ConsoleLogin',0)\n| search eventName=\"ConsoleLogin\" loginStatus=\"Failure\"\n| eval eventID=mvindex(eventID,0)\n| dedup eventID\n| stats count AS failed_login_attempts"
+            },
+            "type": "ds.search"
+        },
+        "ds_lKlBHAvK": {
+            "name": "Public SSH Exposure",
+            "options": {
+                "query": "index=main sourcetype=\"aws:cloudwatchlogs\"\nsource=\"*/aws/cloudtrail/soc-security-logs:*\"\n| spath\n| eval eventID=mvindex(eventID,0)\n| dedup eventID\n| search eventName=\"AuthorizeSecurityGroupIngress\"\n| where isnull(errorCode)\n| spath path=requestParameters.ipPermissions.items{} output=permission\n| mvexpand permission\n| spath input=permission path=fromPort output=fromPort\n| spath input=permission path=toPort output=toPort\n| spath input=permission path=ipProtocol output=ipProtocol\n| spath input=permission path=ipRanges.items{}.cidrIp output=cidr\n| search ipProtocol=tcp cidr=\"0.0.0.0/0\"\n| where fromPort<=22 AND toPort>=22\n| stats dc(eventID) AS public_ssh_exposure"
+            },
+            "type": "ds.search"
+        },
+        "ds_nLNR0AHR": {
+            "name": "IAM_Privilege_Escalation_Trend",
+            "options": {
+                "query": "index=main sourcetype=\"aws:cloudwatchlogs\"\nsource=\"*/aws/cloudtrail/soc-security-logs:*\"\n| spath\n| eval eventID=mvindex(eventID,0)\n| dedup eventID\n| search eventName IN (\"AttachUserPolicy\",\"AttachRolePolicy\",\"AttachGroupPolicy\",\"PutUserPolicy\",\"PutRolePolicy\",\"PutGroupPolicy\",\"CreatePolicyVersion\",\"SetDefaultPolicyVersion\")\n| where isnull(errorCode)\n| timechart span=1h count AS \"IAM Policy Changes\""
+            },
+            "type": "ds.search"
+        },
+        "ds_sGfuYhB6": {
+            "name": "Top_Unauthorized_Source_IPs",
+            "options": {
+                "query": "index=main sourcetype=\"aws:cloudwatchlogs\" source=\"*/aws/cloudtrail/soc-security-logs:*\"\n| spath\n| eval eventID=mvindex(eventID,0)\n| eval errorCode=mvindex(errorCode,0)\n| eval sourceIPAddress=mvindex(sourceIPAddress,0)\n| search errorCode IN (\"AccessDenied*\", \"*UnauthorizedOperation*\")\n| dedup eventID\n| stats count AS Attempts by sourceIPAddress\n| sort - Attempts\n| head 10"
+            },
+            "type": "ds.search"
+        }
+    },
+    "layout": {
+        "globalInputs": [
+            "input_global_trp"
+        ],
+        "layoutDefinitions": {
+            "layout_1": {
+                "options": {
+                    "height": 960,
+                    "width": 1440
+                },
+                "structure": [
+                    {
+                        "item": "viz_1yLX3eMI",
+                        "position": {
+                            "h": 179,
+                            "w": 481,
+                            "x": 0,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_87ZY07DD",
+                        "position": {
+                            "h": 179,
+                            "w": 490,
+                            "x": 481,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_SLd8QK2x",
+                        "position": {
+                            "h": 179,
+                            "w": 469,
+                            "x": 971,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_CS6qXUC2",
+                        "position": {
+                            "h": 197,
+                            "w": 481,
+                            "x": 0,
+                            "y": 179
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_f5SXG6XL",
+                        "position": {
+                            "h": 197,
+                            "w": 490,
+                            "x": 481,
+                            "y": 179
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_7fRZAIE5",
+                        "position": {
+                            "h": 197,
+                            "w": 469,
+                            "x": 971,
+                            "y": 179
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_ZzYsL17E",
+                        "position": {
+                            "h": 382,
+                            "w": 720,
+                            "x": 0,
+                            "y": 376
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_GDYfyfct",
+                        "position": {
+                            "h": 382,
+                            "w": 720,
+                            "x": 720,
+                            "y": 376
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_P45gPxfH",
+                        "position": {
+                            "h": 340,
+                            "w": 720,
+                            "x": 0,
+                            "y": 758
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_FrzZO1Vs",
+                        "position": {
+                            "h": 340,
+                            "w": 720,
+                            "x": 720,
+                            "y": 758
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_zD6ONpQK",
+                        "position": {
+                            "h": 364,
+                            "w": 720,
+                            "x": 0,
+                            "y": 1098
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_A7ZCE3Ce",
+                        "position": {
+                            "h": 364,
+                            "w": 720,
+                            "x": 720,
+                            "y": 1098
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_fy9tjr7h",
+                        "position": {
+                            "h": 370,
+                            "w": 1440,
+                            "x": 0,
+                            "y": 1462
+                        },
+                        "type": "block"
+                    }
+                ],
+                "type": "grid"
+            }
+        },
+        "options": {},
+        "tabs": {
+            "items": [
+                {
+                    "label": "SOC Security Overview",
+                    "layoutId": "layout_1"
+                }
+            ]
+        }
+    }
+}
